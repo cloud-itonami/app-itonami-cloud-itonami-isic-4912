@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-491-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic4912",
+  "ontologySha256": "04365b3fb0e4ea67e829394029cd5f0ae8059073bc9672ba9717e99503c446a7",
+  "ontologyMetadataSha256": "d19aac68ac6c6e5e76bbf6eea7ce932293b07cfd4a58e7bb2c61c946929dc25e",
+  "sdkTreeSha256": "eb28a5ab53285ae90fb50177f531abe9663bc47591affe168a1e09b14d75e4d0",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "55c16826d9024e3c2e410088509a3ef620d97857ea78d005314055f8f0d873d4"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "85ecf30f56aa0f70d59cbb0179279372affd5cd31be73a272de2e2275e64d4a4"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "4c810ba24151e54a9c53297347dd9a2a0b9123df0cb115eead7b3de50f0e7c3d"
+    },
+    {
+      "path": "sdk/ontology/actions/certifyHazmatScope.ts",
+      "sha256": "ffb601a9c6fe37eb9d22a8dbe8e4bfa12752777159a24997494b7dac5ccfcc95"
+    },
+    {
+      "path": "sdk/ontology/actions/createMaintenanceOrder.ts",
+      "sha256": "08464789fdb0fabddb7fade5c8c15a65607cd15cd594d8c866173f73a9448f10"
+    },
+    {
+      "path": "sdk/ontology/actions/flagSafetyConcern.ts",
+      "sha256": "2435364429fe6887e8af900474a26ef1f2ecef380e2af00f2d9e97f7fe96363f"
+    },
+    {
+      "path": "sdk/ontology/actions/logTrackInspection.ts",
+      "sha256": "a14bc3129e9d52d0196be620158b306d00446ca4146a74b5e55b3dc98cf8562d"
+    },
+    {
+      "path": "sdk/ontology/actions/reconcileCargoManifest.ts",
+      "sha256": "6ad81d6f7a15b20587045f804d74bb1af93f1dfcdbbc31e8d4c61927a8f76f1a"
+    },
+    {
+      "path": "sdk/ontology/actions/registerFreightService.ts",
+      "sha256": "b3aab625e153e0c1af4e68a57c602133ad0b24763e706448b830bf574a70e3f9"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "c0eb80cf4930f2a95cdefdc6184becfc57f8f32154698a1a0aa3f255917369bd"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "70b90166726440632f5563bf6c63ae6fc62eeed29df1bc956a167a868a8df0db"
+    },
+    {
+      "path": "sdk/ontology/objects/CargoManifest.ts",
+      "sha256": "f702cdb4ed0e40221034c0d70a885adfc22db93ff047b8b0f1c6f592ec3f6ab3"
+    },
+    {
+      "path": "sdk/ontology/objects/FreightRailService.ts",
+      "sha256": "6b7828c28a53863361a023f2c24890a01d748cd02fce0e1fc6c49e2de287d477"
+    },
+    {
+      "path": "sdk/ontology/objects/HazmatTransportScope.ts",
+      "sha256": "6b0e861082620736e65ada267332322e0897992468b2f80d02db7f03e2d52975"
+    },
+    {
+      "path": "sdk/ontology/objects/MaintenanceOrder.ts",
+      "sha256": "cdce40221562bad50be4fd53c878e441ab3eb6f7011b452253fbbf0852ec17c0"
+    },
+    {
+      "path": "sdk/ontology/objects/SafetyConcernFlag.ts",
+      "sha256": "1f4840c6d0701d224a8cf281452f4c769332b88a0f033e3969e2cbab1f3cfe9a"
+    },
+    {
+      "path": "sdk/ontology/objects/TrackInspectionRecord.ts",
+      "sha256": "e48c8d1de0d91b6cf783fc8058ab02e4d2dca88515c65eefa5791105e29b5347"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
