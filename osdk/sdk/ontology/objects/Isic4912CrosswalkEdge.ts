@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CargoManifest } from './CargoManifest.js';
-import type { SafetyConcernFlag } from './SafetyConcernFlag.js';
+import type { Isic4912ConceptNode } from './Isic4912ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,34 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace FreightRailService {
+export namespace Isic4912CrosswalkEdge {
   export type PropertyKeys =
-    | 'arrivalTime'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'departureTime'
-    | 'destinationStation'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'originStation'
-    | 'serviceCode'
-    | 'serviceId'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly manifests: CargoManifest.ObjectSet;
-    readonly safetyConcerns: SafetyConcernFlag.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic4912ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ArrivalTime'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly arrivalTime: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -53,15 +58,9 @@ export namespace FreightRailService {
     /**
      *   property status: active
      *
-     *   display name: 'DepartureTime'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly departureTime: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DestinationStation'
-     */
-    readonly destinationStation: $PropType['string'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -83,27 +82,33 @@ export namespace FreightRailService {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'MappingRelation'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OriginStation'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly originStation: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ServiceCode'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly serviceCode: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ServiceId'
+     *   display name: 'TargetConceptCode'
      */
-    readonly serviceId: $PropType['string'];
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -119,35 +124,35 @@ export namespace FreightRailService {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<FreightRailService, FreightRailService.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic4912CrosswalkEdge, Isic4912CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FreightRailService.Props = keyof FreightRailService.Props,
-  > = $Osdk.Instance<FreightRailService, OPTIONS, K>;
+    K extends keyof Isic4912CrosswalkEdge.Props = keyof Isic4912CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic4912CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FreightRailService.Props = keyof FreightRailService.Props,
+    K extends keyof Isic4912CrosswalkEdge.Props = keyof Isic4912CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface FreightRailService extends $ObjectTypeDefinition {
+export interface Isic4912CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'FreightRailService';
-  primaryKeyApiName: 'serviceId';
+  apiName: 'Isic4912CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: FreightRailService.ObjectSet;
-    props: FreightRailService.Props;
-    linksType: FreightRailService.Links;
-    strictProps: FreightRailService.StrictProps;
-    requiredProps: 'serviceId';
-    apiName: 'FreightRailService';
-    description: 'A scheduled or unit-train freight rail service operated by the carrier.';
-    displayName: 'Freight Rail Service';
+    objectSet: Isic4912CrosswalkEdge.ObjectSet;
+    props: Isic4912CrosswalkEdge.Props;
+    linksType: Isic4912CrosswalkEdge.Links;
+    strictProps: Isic4912CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic4912CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-4912 concepts to external registries.';
+    displayName: 'ISIC-4912 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,25 +160,30 @@ export interface FreightRailService extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      manifests: $ObjectMetadata.Link<CargoManifest, true>;
-      safetyConcerns: $ObjectMetadata.Link<SafetyConcernFlag, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic4912ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'serviceId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ArrivalTime'
+       *   display name: 'CanonicalTargetId'
        */
-      arrivalTime: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -183,15 +193,9 @@ export interface FreightRailService extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DepartureTime'
+       *   display name: 'CrosswalkEdgeId'
        */
-      departureTime: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DestinationStation'
-       */
-      destinationStation: $PropertyDef<'string', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,27 +217,33 @@ export interface FreightRailService extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'MappingRelation'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OriginStation'
+       *   display name: 'OntologyVerificationState'
        */
-      originStation: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ServiceCode'
+       *   display name: 'RepositoryAnchorId'
        */
-      serviceCode: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ServiceId'
+       *   display name: 'TargetConceptCode'
        */
-      serviceId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +257,21 @@ export interface FreightRailService extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.FreightRailService';
+    rid: 'ri.Isic4912CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'serviceId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const FreightRailService = {
+export const Isic4912CrosswalkEdge = {
   type: 'object',
-  apiName: 'FreightRailService',
+  apiName: 'Isic4912CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'serviceId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.FreightRailService',
+    rid: 'ri.Isic4912CrosswalkEdge',
   },
-} satisfies FreightRailService & { internalDoNotUseMetadata: { rid: string } } as FreightRailService;
+} satisfies Isic4912CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic4912CrosswalkEdge;
