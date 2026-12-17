@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { FreightRailService } from './FreightRailService.js';
-import type { HazmatTransportScope } from './HazmatTransportScope.js';
+import type { Isic4912SchemeEntry } from './Isic4912SchemeEntry.js';
+import type { Isic4912CrosswalkEdge } from './Isic4912CrosswalkEdge.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,40 +16,54 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CargoManifest {
+export namespace Isic4912ConceptNode {
   export type PropertyKeys =
-    | 'commodityCode'
-    | 'consignmentId'
+    | 'canonicalLabel'
+    | 'canonicalTargetId'
+    | 'classificationCode'
+    | 'conceptNodeId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isReconciled'
-    | 'manifestId'
-    | 'reconciledAt'
-    | 'serviceId'
-    | 'totalWeightKg'
+    | 'hierarchyDepth'
+    | 'ontologyVerificationState'
+    | 'parentConceptCode'
+    | 'repositoryAnchorId'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly hazmatScopes: HazmatTransportScope.ObjectSet;
-    readonly service: $SingleLinkAccessor<FreightRailService>;
+    readonly crosswalkEdges: Isic4912CrosswalkEdge.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic4912SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CommodityCode'
+     *   display name: 'CanonicalLabel'
      */
-    readonly commodityCode: $PropType['string'] | undefined;
+    readonly canonicalLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ConsignmentId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly consignmentId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ClassificationCode'
+     */
+    readonly classificationCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -77,33 +91,33 @@ export namespace CargoManifest {
     /**
      *   property status: active
      *
-     *   display name: 'IsReconciled'
+     *   display name: 'HierarchyDepth'
      */
-    readonly isReconciled: $PropType['boolean'] | undefined;
+    readonly hierarchyDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ManifestId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly manifestId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReconciledAt'
+     *   display name: 'ParentConceptCode'
      */
-    readonly reconciledAt: $PropType['timestamp'] | undefined;
+    readonly parentConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ServiceId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly serviceId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalWeightKg'
+     *   display name: 'SchemeEntryId'
      */
-    readonly totalWeightKg: $PropType['double'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -119,35 +133,35 @@ export namespace CargoManifest {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CargoManifest, CargoManifest.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic4912ConceptNode, Isic4912ConceptNode.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CargoManifest.Props = keyof CargoManifest.Props,
-  > = $Osdk.Instance<CargoManifest, OPTIONS, K>;
+    K extends keyof Isic4912ConceptNode.Props = keyof Isic4912ConceptNode.Props,
+  > = $Osdk.Instance<Isic4912ConceptNode, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CargoManifest.Props = keyof CargoManifest.Props,
+    K extends keyof Isic4912ConceptNode.Props = keyof Isic4912ConceptNode.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CargoManifest extends $ObjectTypeDefinition {
+export interface Isic4912ConceptNode extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CargoManifest';
-  primaryKeyApiName: 'manifestId';
+  apiName: 'Isic4912ConceptNode';
+  primaryKeyApiName: 'conceptNodeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CargoManifest.ObjectSet;
-    props: CargoManifest.Props;
-    linksType: CargoManifest.Links;
-    strictProps: CargoManifest.StrictProps;
-    requiredProps: 'manifestId';
-    apiName: 'CargoManifest';
-    description: 'A cargo manifest record for a freight rail shipment.';
-    displayName: 'Cargo Manifest';
+    objectSet: Isic4912ConceptNode.ObjectSet;
+    props: Isic4912ConceptNode.Props;
+    linksType: Isic4912ConceptNode.Links;
+    strictProps: Isic4912ConceptNode.StrictProps;
+    requiredProps: 'conceptNodeId';
+    apiName: 'Isic4912ConceptNode';
+    description: 'Deterministic classification node implementing oac.SangyoKeizaiBunrui.';
+    displayName: 'ISIC-4912 Concept Node';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,31 +169,43 @@ export interface CargoManifest extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      hazmatScopes: $ObjectMetadata.Link<HazmatTransportScope, true>;
-      service: $ObjectMetadata.Link<FreightRailService, false>;
+      crosswalkEdges: $ObjectMetadata.Link<Isic4912CrosswalkEdge, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic4912SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'manifestId';
+    primaryKeyApiName: 'conceptNodeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CommodityCode'
+       *   display name: 'CanonicalLabel'
        */
-      commodityCode: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ConsignmentId'
+       *   display name: 'CanonicalTargetId'
        */
-      consignmentId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ClassificationCode'
+       */
+      classificationCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,33 +233,33 @@ export interface CargoManifest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsReconciled'
+       *   display name: 'HierarchyDepth'
        */
-      isReconciled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      hierarchyDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ManifestId'
+       *   display name: 'OntologyVerificationState'
        */
-      manifestId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReconciledAt'
+       *   display name: 'ParentConceptCode'
        */
-      reconciledAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      parentConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ServiceId'
+       *   display name: 'RepositoryAnchorId'
        */
-      serviceId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalWeightKg'
+       *   display name: 'SchemeEntryId'
        */
-      totalWeightKg: $PropertyDef<'double', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +273,21 @@ export interface CargoManifest extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.CargoManifest';
+    rid: 'ri.Isic4912ConceptNode';
     status: 'ACTIVE';
-    titleProperty: 'manifestId';
+    titleProperty: 'conceptNodeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CargoManifest = {
+export const Isic4912ConceptNode = {
   type: 'object',
-  apiName: 'CargoManifest',
+  apiName: 'Isic4912ConceptNode',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'manifestId',
+  primaryKeyApiName: 'conceptNodeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CargoManifest',
+    rid: 'ri.Isic4912ConceptNode',
   },
-} satisfies CargoManifest & { internalDoNotUseMetadata: { rid: string } } as CargoManifest;
+} satisfies Isic4912ConceptNode & { internalDoNotUseMetadata: { rid: string } } as Isic4912ConceptNode;
